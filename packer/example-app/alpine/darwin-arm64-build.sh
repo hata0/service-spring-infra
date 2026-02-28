@@ -3,7 +3,7 @@ set -eu
 
 BASE_IMAGE="../../../large-contents/image/alpine-arm64.qcow2"
 OUTPUT_IMAGE="../../../build/example-app/alpine-arm64.qcow2"
-SETUP_SCRIPT="../setup.sh"
+SETUP_SCRIPT="setup.sh"
 BIOS="/opt/homebrew/share/qemu/edk2-aarch64-code.fd"
 KEY="../../../secrets/qemu"
 

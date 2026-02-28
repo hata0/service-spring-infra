@@ -80,7 +80,7 @@ build
 
 ```sh
 cd packer/example-app/alpine
-sh darwin-arm64-build.sh 
+sh darwin-arm64-build.sh
 cd ../../..
 ```
 

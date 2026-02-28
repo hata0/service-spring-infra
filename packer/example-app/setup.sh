@@ -1,2 +1,1 @@
-apk update
-apk add nginx
+echo "hello"
