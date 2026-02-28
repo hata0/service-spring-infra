@@ -7,7 +7,7 @@ qemu-system-aarch64 \
  -nographic \
  -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd  \
  -drive file=large-contents/image/alpine-arm64.qcow2,if=virtio \
- -cdrom large-contents/iso/alpine-standard-3.23.3-aarch64.iso
+ -cdrom large-contents/iso/alpine-arm64.iso
 root
 setup-alpine
 ```

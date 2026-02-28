@@ -7,7 +7,7 @@ qemu-system-aarch64 \
  -nographic \
  -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd  \
  -drive file=large-contents/image/debian-arm64.qcow2,if=virtio \
- -cdrom large-contents/iso/debian-13.3.0-arm64-netinst.iso
+ -cdrom large-contents/iso/debian-arm64.iso
 ```
 
 answer prompt
