@@ -75,21 +75,3 @@ ssh -i secrets/qemu -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/d
  root@localhost
 poweroff
 ```
-
-build
-
-```sh
-cd packer/example-app/alpine
-sh darwin-arm64-build.sh
-cd ../../..
-```
-
-test
-
-```sh
-qemu-system-aarch64 \
- -M virt,accel=hvf -cpu host -smp 2 -m 2G \
- -nographic \
- -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd \
- -drive file=build/example-app/alpine-arm64.qcow2,if=virtio
-```
