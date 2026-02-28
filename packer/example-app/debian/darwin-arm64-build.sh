@@ -30,11 +30,11 @@ do
   sleep 1
 done
 
+trap 'ssh -i "${KEY}" -p "${SSH_PORT}" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+  root@localhost poweroff >/dev/null 2>&1 || true' EXIT
+
 ssh -i "${KEY}" -p "${SSH_PORT}" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
  root@localhost "sh -s" < "${SETUP_SCRIPT}"
 
 ssh -i "${KEY}" -p "${SSH_PORT}" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
  root@localhost "sh -s" < "${COMMON_SETUP_SCRIPT}"
-
-ssh -i "${KEY}" -p "${SSH_PORT}" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
- root@localhost poweroff
