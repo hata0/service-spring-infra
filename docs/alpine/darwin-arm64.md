@@ -1,12 +1,12 @@
 install alpine
 
 ```sh
-qemu-img create -f qcow2 large-contents/image/alpine-base.qcow2 4G
+qemu-img create -f qcow2 large-contents/image/alpine-arm64.qcow2 4G
 qemu-system-aarch64 \
  -M virt,accel=hvf -cpu host -smp 2 -m 2G \
  -nographic \
  -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd  \
- -drive file=large-contents/image/alpine-base.qcow2,if=virtio \
+ -drive file=large-contents/image/alpine-arm64.qcow2,if=virtio \
  -cdrom large-contents/iso/alpine-standard-3.23.3-aarch64.iso
 root
 setup-alpine
@@ -42,7 +42,7 @@ qemu-system-aarch64 \
  -M virt,accel=hvf -cpu host -smp 2 -m 2G \
  -nographic \
  -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd \
- -drive file=large-contents/image/alpine-base.qcow2,if=virtio
+ -drive file=large-contents/image/alpine-arm64.qcow2,if=virtio
 
 # ssh
 root
@@ -67,13 +67,21 @@ test ssh
 qemu-system-aarch64 \
  -M virt,accel=hvf -cpu host -smp 2 -m 2G \
  -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd \
- -drive file=large-contents/image/alpine-base.qcow2,if=virtio \
+ -drive file=large-contents/image/alpine-arm64.qcow2,if=virtio \
  -netdev user,id=net0,hostfwd=tcp::2222-:22 \
  -device virtio-net-pci,netdev=net0 \
  -nographic
 ssh -i secrets/qemu -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
  root@localhost
 poweroff
+```
+
+build
+
+```sh
+cd packer/example-app/alpine
+sh darwin-arm64-build.sh 
+cd ../../..
 ```
 
 test
@@ -83,5 +91,5 @@ qemu-system-aarch64 \
  -M virt,accel=hvf -cpu host -smp 2 -m 2G \
  -nographic \
  -bios /opt/homebrew/share/qemu/edk2-aarch64-code.fd \
- -drive file=build/alpine.qcow2,if=virtio
+ -drive file=build/example-app/alpine-arm64.qcow2,if=virtio
 ```
